@@ -134,15 +134,11 @@
 @media(prefers-reduced-motion:reduce){.cinema-chapters button{transition:none}}
 
 /* A clear next step after each case study. */
-.project-next{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:36px}
-.project-next-card{display:flex;flex-direction:column;gap:12px;padding:26px 28px;border:1px solid #ffffff23;border-radius:12px;text-decoration:none;background:linear-gradient(135deg,#ffffff04,transparent);transition:border-color .25s,background .25s}
-.project-next-card .project-next-label{display:flex;justify-content:space-between;gap:20px;font:10px/1.6 var(--mono,monospace);text-transform:uppercase;letter-spacing:.08em;color:var(--project-accent,#e8a0a7)}
-.project-next-card strong{font:500 clamp(22px,2vw,28px)/1.2 var(--display,sans-serif);letter-spacing:-.025em;color:var(--paper,#eeece7)}
-.project-next-card>span:last-child{font-size:14px;line-height:1.7;color:var(--ink-muted,#b4bbc6)}
-.project-next-card:hover{border-color:var(--project-accent,#e8a0a7);background-color:#ffffff04}
-.project-next-card:focus-visible{outline:2px solid var(--project-accent,#e8a0a7);outline-offset:4px}
-@media(max-width:700px){.project-next{grid-template-columns:1fr;gap:12px;margin-top:28px}.project-next-card{padding:22px}}
-@media(prefers-reduced-motion:reduce){.project-next-card{transition:none}}
+.project-next{display:flex;margin-top:28px;padding-top:18px;border-top:1px solid #ffffff1c}
+.project-next-link{display:inline-flex;align-items:center;gap:12px;min-height:44px;font-size:14px;color:var(--project-accent,#e8a0a7);text-decoration:none}
+.project-next-link:hover{text-decoration:underline;text-underline-offset:5px}
+.project-next-link:focus-visible{outline:2px solid var(--project-accent,#e8a0a7);outline-offset:5px}
+
 
 /* Keep the underlying project in place while its walkthrough is open. */
 html.cinema-open{overflow:hidden}
