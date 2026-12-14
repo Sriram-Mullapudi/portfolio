@@ -1,0 +1,47 @@
+/* Folio preview: the product, the decision, and the evidence in reading order. */
+#knowledge-search .product-overview { align-items:start; column-gap:clamp(28px,4vw,64px); row-gap:8px; }
+#knowledge-search .folio-story { grid-column:1; grid-row:1; }
+#knowledge-search .product-film { grid-column:2; grid-row:1 / span 2; align-self:center; border-color:#ffffff26; background:#10151b; }
+#knowledge-search .folio-kicker { margin:0 0 16px; font:11px/1.6 var(--mono,monospace); color:var(--project-accent); letter-spacing:.04em; }
+#knowledge-search .folio-story h4 { max-width:20ch; font-size:clamp(30px,3.2vw,46px); line-height:1.12; letter-spacing:-.04em; margin-bottom:18px; text-wrap:balance; color:var(--ink); }
+#knowledge-search .folio-story>p:not(.folio-kicker) { font-size:16px; line-height:1.75; }
+.folio-decisions { grid-column:1; grid-row:2; margin:20px 0 0; }
+.folio-decisions>div { padding:16px 0; border-top:1px solid #ffffff20; }
+.folio-decisions dt { margin-bottom:7px; font:11px/1.5 var(--mono,monospace); color:var(--project-accent); }
+.folio-decisions dd { margin:0; color:var(--ink-muted); font-size:14px; line-height:1.7; max-width:46ch; }
+#knowledge-search .folio-film-title { display:block; font:500 14px/1.5 var(--body,sans-serif); color:var(--ink); }
+.folio-film-note { display:block; margin-top:8px; font-size:10px; line-height:1.7; }
+.folio-moments { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin:0 20px; border-bottom:1px solid #ffffff20; }
+.folio-moments[hidden],.folio-moment-detail[hidden] { display:none; }
+.folio-moments button { position:relative; display:flex; align-items:center; justify-content:center; gap:8px; padding:16px 6px; min-height:48px; background:none; border:0; color:var(--ink-muted); font:13px/1.4 var(--body,sans-serif); cursor:pointer; }
+.folio-moments button>span { font:10px var(--mono,monospace); opacity:.65; }
+.folio-moments button[aria-current=step] { color:var(--project-accent); }
+.folio-moments button::after { content:""; position:absolute; bottom:-1px; left:0; width:100%; height:2px; background:var(--project-accent); transform:scaleX(var(--moment-progress,0)); transform-origin:left; }
+.folio-moments button:hover { background:#ffffff04; color:var(--ink); }
+.folio-moments button:focus-visible { outline:2px solid var(--project-accent); outline-offset:-3px; }
+#knowledge-search .folio-moment-detail { margin:0; padding:14px 20px 0; min-height:3.8em; font:14px/1.5 var(--body,sans-serif); color:var(--ink); }
+#knowledge-search .product-film figcaption { padding-top:8px; gap:12px; align-items:center; }
+#knowledge-search .product-film figcaption>span { flex:1 1 100%; }
+#knowledge-search .film-watch { margin-left:auto; color:var(--project-accent); background:#e6a2ab0a; border-color:#e6a2ab45; }
+.folio-validation { margin-top:24px; padding-top:20px; border-top:1px solid #ffffff20; }
+.folio-validation h4 { font-size:15px; font-weight:500; margin:0 0 8px; color:var(--ink); }
+.folio-validation p { font-size:14px; line-height:1.75; }
+/* The emphasis appears only when the reader asks to inspect the evidence. */
+@media(prefers-reduced-motion:no-preference) {
+ #knowledge-search .show-source .reader-source mark { animation:folio-evidence 650ms 240ms both; }
+ @keyframes folio-evidence { from { background-color:transparent; } }
+}
+@media(max-width:700px) {
+ #knowledge-search .project-heading { padding-bottom:12px; }
+ #knowledge-search .product-overview { padding-top:12px; gap:24px; }
+ #knowledge-search .folio-story,#knowledge-search .product-film,#knowledge-search .folio-decisions { grid-column:auto; grid-row:auto; }
+ #knowledge-search .folio-story h4 { font-size:30px; max-width:22ch; }
+ .folio-decisions { margin-top:0; }
+ .folio-decisions>div { padding-block:12px; }
+ #knowledge-search .product-preview figcaption { gap:12px; }
+ #knowledge-search .folio-reader { margin-top:8px; }
+ .folio-moments { margin-inline:14px; }
+ .folio-moments button { font-size:12px; gap:5px; }
+ #knowledge-search .folio-moment-detail { padding-inline:14px; min-height:4.8em; }
+ #knowledge-search .film-watch { margin-left:0; width:100%; }
+}
